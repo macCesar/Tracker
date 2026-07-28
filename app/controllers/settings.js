@@ -1,5 +1,5 @@
 var properties = require('properties');
-var utils = require('utils');
+var utils = require('/utils');
 
 /**
  * I use a self executing function (SEF) to wrap all code that executes on creation.
@@ -32,7 +32,7 @@ function setSystem(e) {
 function onLink(e) {
 
   if (OS_IOS) {
-    var dialog = require('ti.safaridialog');
+    var dialog = require('ti.webdialog');
 
     if (dialog.isSupported()) {
       return dialog.open({
@@ -46,8 +46,6 @@ function onLink(e) {
 }
 
 function openDonate() {
-
-  // Not allowed to use Safari Dialog by Apple
   Ti.Platform.openURL(OS_ANDROID ? 'https://github.com/fokkezb/tracker' : 'http://fokkezb.nl/rwanda');
 }
 

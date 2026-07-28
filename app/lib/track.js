@@ -6,7 +6,7 @@
 
 var dialogs = require('alloy/dialogs');
 var permissions = require('permissions');
-var utils = require('utils');
+var utils = require('/utils');
 
 // PUBLIC INTERFACE
 
