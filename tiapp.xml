@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ti:app 
-  xmlns:ti="http://ti.appcelerator.org">
+<ti:app xmlns:ti="http://ti.appcelerator.org">
   <id>nl.fokkezb.tracker</id>
   <name>Tracker</name>
   <version>1.0</version>
@@ -14,6 +13,7 @@
   <analytics>true</analytics>
   <guid>c8b4c264-90bd-46dc-9bbb-640a5d63bb2a</guid>
   <property name="ti.ui.defaultunit" type="string">dp</property>
+
   <ios>
     <!-- Minimum of iOS 8 so we don't need fallback Launch Images for older iPhones -->
     <min-ios-ver>8.0</min-ios-ver>
@@ -23,8 +23,10 @@
     <plist>
       <dict>
         <key>NSLocationAlwaysUsageDescription</key>
-        <string>GPS location permision</string>
+        <string>Track your rides.</string>
         <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+        <string>GPS location permision</string>
+        <key>NSLocationWhenInUseUsageDescription</key>
         <string>GPS location permision</string>
         <key>UISupportedInterfaceOrientations~iphone</key>
         <array>
@@ -45,8 +47,6 @@
         <false/>
         <key>UIStatusBarStyle</key>
         <string>UIStatusBarStyleLightContent</string>
-        <key>NSLocationAlwaysUsageDescription</key>
-        <string>Track your rides.</string>
         <key>UIBackgroundModes</key>
         <array>
           <string>location</string>
@@ -67,8 +67,8 @@
       </dict>
     </plist>
   </ios>
-  <android 
-    xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <android xmlns:android="http://schemas.android.com/apk/res/android">
     <manifest android:versionCode="3">
       <application android:theme="@style/tracker">
         <!-- API key for nl.fokkezb.tracker and the Titanium development keystore -->
@@ -76,18 +76,22 @@
       </application>
     </manifest>
   </android>
+
   <modules>
     <module platform="iphone">ti.map</module>
     <module platform="android">ti.map</module>
-    <module platform="iphone">ti.safaridialog</module>
+    <module platform="iphone" version="4.0.0">ti.webdialog</module>
   </modules>
+
   <deployment-targets>
     <target device="android">true</target>
     <target device="ipad">false</target>
     <target device="iphone">true</target>
     <target device="windows">false</target>
   </deployment-targets>
-  <sdk-version>7.2.0.GA</sdk-version>
+
+  <sdk-version>13.4.0.GA</sdk-version>
+
   <plugins>
     <plugin version="1.0">ti.alloy</plugin>
   </plugins>

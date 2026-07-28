@@ -1,11 +1,11 @@
 /**
  * Alloy
- * Copyright (c) 2012 by Appcelerator, Inc. All Rights Reserved.
+ * Copyright TiDev, Inc. 04/07/2022-Present
  * See LICENSE for more information on licensing.
  */
 
 exports.cliVersion = '>=3.X';
-exports.version = '1.0.0';
+exports.version = '1.0.1';
 var SILENT = true;
 
 exports.init = function (logger, config, cli, appc) {
@@ -54,6 +54,10 @@ exports.init = function (logger, config, cli, appc) {
 			// turn off all logging output for code analyzer build hook
 			config.noBanner = 'true';
 			config.logLevel = '-1';
+		}
+
+		if (cli.argv.theme) {
+			config.theme = cli.argv.theme;
 		}
 
 		config = Object.keys(config).map(function (c) {
@@ -118,6 +122,12 @@ exports.init = function (logger, config, cli, appc) {
 					}
 				};
 			}), function () {
+
+				if (!paths.alloy) {
+					logger.error('The alloy CLI is not installed');
+					logger.error('Please install it with [sudo] npm i alloy -g');
+					process.exit(1);
+				}
 
 				// compose alloy command execution
 				var cmd = [paths.node, paths.alloy, 'compile', appDir, '--config', config];
@@ -189,9 +199,5 @@ exports.init = function (logger, config, cli, appc) {
 			target = build.target;
 
 		run(build.deviceFamily, deployType, target, finished);
-	});
-
-	cli.addHook('codeprocessor.pre.run', function (build, finished) {
-		run('none', 'development', undefined, finished, SILENT);
 	});
 };
