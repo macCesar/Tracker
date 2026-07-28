@@ -2,3 +2,7 @@
 	tabsBackgroundColor: "white",
 	tabsTintColor: Alloy.CFG.colors.brand
 }
+
+"TabGroup[platform=android]": {
+	style: Ti.UI.Android.TABS_STYLE_BOTTOM_NAVIGATION
+}

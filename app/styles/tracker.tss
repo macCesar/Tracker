@@ -19,7 +19,8 @@
 	font: {
 		fontSize: 120
 	},
-	color: "white"
+	color: "white",
+	borderColor: "transparent"
 }
 
 // On Android the button has a default grey backgroundColor I need to remove
